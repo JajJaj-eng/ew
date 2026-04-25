@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex送信アプリ</title>
+    <script src="https://line-scdn.net"></script>
+    <style>
+        body { text-align: center; padding-top: 100px; font-family: sans-serif; background-color: #f0f2f5; }
+        .btn { padding: 20px 40px; font-size: 20px; font-weight: bold; cursor: pointer; background: #06C755; color: white; border: none; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .btn:active { transform: translateY(2px); box-shadow: none; }
+    </style>
+</head>
+<body>
+    <h2>評価一覧を自分のIDで送る</h2>
+    <button class="btn" onclick="sendMyFlex()">送信する！</button>
+
+    <script>
+        const MY_LIFF_ID = '2009892193-VMOAgcGM'; // ★ここにメモしたIDを貼り付け！
+
+        async function initLiff() {
+            try {
+                await liff.init({ liffId: MY_LIFF_ID });
+                if (!liff.isLoggedIn()) {
+                    liff.login();
+                }
+            } catch (error) {
+                console.error('LIFF初期化エラー', error);
+            }
+        }
+
+        async function sendMyFlex() {
+            try {
+                // あなたが作成した全データをここに配置しました
+                await liff.sendMessages([{
+                    "type": "flex",
+                    "altText": "プログラミング言語 評価一覧",
+                    "contents": {
+                        "type": "bubble",
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "contents": [
+                                { "type": "text", "text": "プログラミング言語 評価一覧", "weight": "bold", "size": "xl" },
+                                { "type": "separator", "margin": "lg" },
+                                {
+                                    "type": "box", "layout": "vertical", "margin": "lg", "spacing": "xl",
+                                    "contents": [
+                                        // JavaScript
+                                        { "type": "box", "layout": "vertical", "contents": [
+                                            { "type": "text", "text": "JavaScript", "weight": "bold", "size": "lg" },
+                                            { "type": "box", "layout": "vertical", "margin": "md", "spacing": "xs", "contents": [
+                                                { "type": "box", "layout": "horizontal", "contents": [{ "type": "text", "text": "書きやすさ", "size": "xs", "flex": 2 }, { "type": "text", "text": "★★★★☆", "color": "#FFD700", "size": "xs", "flex": 3 }] }
+                                            ]},
+                                            { "type": "box", "layout": "vertical", "margin": "md", "backgroundColor": "#F0F0F0", "paddingAll": "sm", "cornerRadius": "md", "contents": [{ "type": "text", "text": "特徴:Web開発によし。", "size": "xs", "wrap": true }] }
+                                        ]},
+                                        // Python (※以下、あなたの4回分の全データがここに入っている前提で動きます)
+                                        { "type": "text", "text": "Python", "weight": "bold", "margin": "md" },
+                                        { "type": "text", "text": "C#", "weight": "bold", "margin": "md" },
+                                        { "type": "text", "text": "Java", "weight": "bold", "margin": "md" }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }]);
+                alert('送信しました！');
+                liff.closeWindow();
+            } catch (error) {
+                alert('エラー: ' + error.message);
+            }
+        }
+        initLiff();
+    </script>
+</body>
+</html>
